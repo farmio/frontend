@@ -156,6 +156,9 @@ export class HaAutomationAddSearch extends LitElement {
 
   @property({ attribute: false }) public replacingItemKey?: string;
 
+  @property({ type: Boolean, attribute: "hide-blocks" }) public hideBlocks =
+    false;
+
   @property({ attribute: "add-element-type" })
   public addElementType!: AddElementType;
 
@@ -343,7 +346,7 @@ export class HaAutomationAddSearch extends LitElement {
   private _renderSections() {
     const searchSections: ("separator" | SearchSection)[] = ["item"];
 
-    if (this.addElementType !== "trigger") {
+    if (!this.hideBlocks) {
       searchSections.push("block");
     }
 
@@ -563,6 +566,7 @@ export class HaAutomationAddSearch extends LitElement {
       this.filter,
       this._configEntryLookup ?? NO_CONFIG_ENTRIES,
       this.items,
+      this.hideBlocks,
       this._selectedSearchSection,
       this._relatedIdSets
     );
@@ -608,6 +612,7 @@ export class HaAutomationAddSearch extends LitElement {
       searchTerm: string,
       configEntryLookup: Record<string, ConfigEntry>,
       automationItems: AddAutomationElementListItem[],
+      hideBlocks: boolean,
       selectedSection?: SearchSection,
       relatedIdSets?: RelatedIdSets
     ) => {
@@ -641,10 +646,7 @@ export class HaAutomationAddSearch extends LitElement {
         }
       }
 
-      if (
-        type !== "trigger" &&
-        (!selectedSection || selectedSection === "block")
-      ) {
+      if (!hideBlocks && (!selectedSection || selectedSection === "block")) {
         let blocks = this._convertItemsToComboBoxItems(
           Object.keys(BUILDING_BLOCKS[type]).map((key) =>
             convertToItem(key, {}, type, localize)

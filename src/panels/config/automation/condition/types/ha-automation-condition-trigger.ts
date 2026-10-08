@@ -26,6 +26,7 @@ import {
 import { describeTrigger } from "../../../../../data/automation_i18n";
 import { fullEntitiesContext } from "../../../../../data/context";
 import type { EntityRegistryEntry } from "../../../../../data/entity/entity_registry";
+import { isTriggerList } from "../../../../../data/trigger";
 import type { HomeAssistant } from "../../../../../types";
 import { rowStyles } from "../../styles";
 
@@ -135,7 +136,9 @@ export class HaTriggerCondition extends LitElement {
                 }
                 <ha-trigger-icon
                   .trigger=${
-                    "trigger" in option.trigger ? option.trigger.trigger : ""
+                    isTriggerList(option.trigger)
+                      ? "list"
+                      : option.trigger.trigger
                   }
                 ></ha-trigger-icon>
               </span>

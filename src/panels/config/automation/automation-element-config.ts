@@ -20,7 +20,7 @@ import type { ConditionDescriptions } from "../../../data/condition";
 import { CONDITION_BUILDING_BLOCKS } from "../../../data/condition";
 import type { Action } from "../../../data/script";
 import type { TriggerDescriptions } from "../../../data/trigger";
-import { isTriggerList } from "../../../data/trigger";
+import { hasNestedTriggers } from "../../../data/trigger";
 
 export const createTrigger = (
   key: string,
@@ -104,7 +104,7 @@ const isLogicalCondition = (condition: object) =>
 
 // Containers hold nested items that a replacement would discard.
 export const isTriggerReplaceable = (trigger: Trigger) =>
-  !isTriggerList(trigger);
+  !hasNestedTriggers(trigger);
 
 export const isConditionReplaceable = (condition: Condition) =>
   !isLogicalCondition(condition);

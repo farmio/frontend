@@ -13,7 +13,10 @@ import {
   CONDITION_BUILDING_BLOCKS_GROUP,
   CONDITION_COLLECTIONS,
 } from "../../../../data/condition";
-import { TRIGGER_COLLECTIONS } from "../../../../data/trigger";
+import {
+  TRIGGER_BUILDING_BLOCKS_GROUP,
+  TRIGGER_COLLECTIONS,
+} from "../../../../data/trigger";
 import type { AddElementType } from "./types";
 
 export const ELEMENT_TYPES: Record<
@@ -29,7 +32,7 @@ export const ELEMENT_TYPES: Record<
 };
 
 export const BUILDING_BLOCKS: Record<AddElementType, AutomationElementGroup> = {
-  trigger: {},
+  trigger: TRIGGER_BUILDING_BLOCKS_GROUP,
   condition: CONDITION_BUILDING_BLOCKS_GROUP,
   action: ACTION_BUILDING_BLOCKS_GROUP,
 };

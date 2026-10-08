@@ -69,7 +69,11 @@ describe("automation trigger IDs", () => {
 
     const options = getTriggerIdOptions(triggers);
 
-    expect(options.map((option) => option.id)).toEqual(["kitchen"]);
+    // The trigger group is referenced as a whole, its null entry is skipped
+    expect(options.map((option) => option.id)).toEqual([
+      "kitchen",
+      expect.stringMatching(GENERATED_TRIGGER_ID_PATTERN),
+    ]);
     expect(
       cleanupUnusedGeneratedTriggerIds({
         triggers,

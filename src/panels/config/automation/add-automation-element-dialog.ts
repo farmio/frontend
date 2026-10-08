@@ -638,7 +638,7 @@ class DialogAddAutomationElement extends DialogMixin<AddAutomationElementDialogP
             ? html`<ha-button-toggle-group
                 variant="neutral"
                 active-variant="brand"
-                .buttons=${this._getTabButtons(type, localize)}
+                .buttons=${this._getTabButtons(localize, params.hideBlocks)}
                 .active=${this._tab}
                 size="s"
                 full-width
@@ -664,6 +664,7 @@ class DialogAddAutomationElement extends DialogMixin<AddAutomationElementDialogP
                 .narrow=${this._narrow}
                 .addElementType=${type}
                 .replacingItemKey=${params.replacingItemKey}
+                .hideBlocks=${!!params.hideBlocks}
                 .items=${this._getAllItems(sources)}
                 @search-element-picked=${this._searchItemSelected}
               >
@@ -944,7 +945,7 @@ class DialogAddAutomationElement extends DialogMixin<AddAutomationElementDialogP
   private _getTimeLocationGroups = memoizeOne(getTimeLocationGroups);
 
   private _getTabButtons = memoizeOne(
-    (type: AddElementType, localize: ElementSources["localize"]) => {
+    (localize: ElementSources["localize"], hideBlocks?: boolean) => {
       const tabButtons = [
         {
           label: localize("ui.panel.config.automation.editor.tabs.target"),
@@ -955,7 +956,7 @@ class DialogAddAutomationElement extends DialogMixin<AddAutomationElementDialogP
           value: "groups",
         },
       ];
-      if (type !== "trigger") {
+      if (!hideBlocks) {
         tabButtons.push({
           label: localize("ui.panel.config.automation.editor.blocks"),
           value: "blocks",
